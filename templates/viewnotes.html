@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">📒 My Notes</h3>
+    <a href="/addnote" class="btn btn-primary">+ Add Note</a>
+</div>
+
+<!-- Search Bar -->
+<form method="POST" action="/search" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control" placeholder="Search notes by title or content..." required>
+        <button class="btn btn-outline-secondary" type="submit">🔍 Search</button>
+    </div>
+</form>
+
+{% if notes %}
+    <div class="row">
+        {% for note in notes %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ note['title'] }}</h5>
+                    <p class="card-text text-muted">{{ note['content'][:120] }}{% if note['content']|length > 120 %}...{% endif %}</p>
+                    <small class="text-muted">🕒 {{ note['created_at'].strftime('%d %b %Y') }}</small>
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    <a href="/viewnotes/{{ note['id'] }}" class="btn btn-sm btn-outline-primary">View</a>
+                    <a href="/updatenote/{{ note['id'] }}" class="btn btn-sm btn-outline-warning">Edit</a>
+                    <form method="POST" action="/deletenote/{{ note['id'] }}" onsubmit="return confirm('Delete this note?')">
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center mt-5">
+        <h5 class="text-muted">No notes yet. <a href="/addnote">Add your first note!</a></h5>
+    </div>
+{% endif %}
+
+{% endblock %}

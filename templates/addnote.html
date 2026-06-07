@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow p-4">
+      <h3 class="fw-bold mb-4">➕ Add New Note</h3>
+      <form method="POST" action="/addnote">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Title</label>
+          <input type="text" name="title" class="form-control" placeholder="Note title" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Content</label>
+          <textarea name="content" class="form-control" rows="8" placeholder="Write your note here..." required></textarea>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary fw-semibold">Save Note</button>
+          <a href="/viewall" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
